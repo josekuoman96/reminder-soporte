@@ -6,13 +6,6 @@
 <title>Soporte de Reminder</title>
 <meta name="description" content="Preguntas frecuentes y contacto de soporte de Reminder, la app que te avisa antes de que se venzan tus documentos.">
 <link rel="icon" href="img/favicon.png">
-<script>
-  // Aplica el tema guardado antes de pintar para evitar un parpadeo.
-  try {
-    var t = localStorage.getItem('tema');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
-</script>
 <style>
   :root {
     --bg: #f7f8fc;
@@ -26,11 +19,8 @@
     --warn-bg: #fff7e6;
     --warn-line: #f2d9a0;
   }
-  :root { color-scheme: light; }
-  /* Oscuro: por preferencia del sistema (si no se eligió tema) o por elección manual. */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      color-scheme: dark;
       --bg: #0f1117;
       --card: #181b25;
       --text: #eceef7;
@@ -43,32 +33,8 @@
       --warn-line: #5a4a1c;
     }
   }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #0f1117;
-    --card: #181b25;
-    --text: #eceef7;
-    --muted: #a2a8bf;
-    --line: #2a2e3d;
-    --primary: #818cf8;
-    --primary-deep: #6366f1;
-    --primary-soft: #232647;
-    --warn-bg: #2a2412;
-    --warn-line: #5a4a1c;
-  }
-
-  .theme-toggle {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px; font: inherit; font-size: .88rem; font-weight: 600;
-    color: var(--text); background: var(--card);
-    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
-  }
-  .theme-toggle:hover { border-color: var(--primary); }
-  .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 560px) { .theme-toggle .label { display: none; } .theme-toggle { padding: 9px; } }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
@@ -90,50 +56,12 @@
   }
   .search input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 
-  /* Navbar */
-  .navbar {
-    position: sticky; top: 0; z-index: 20;
-    background: var(--card);
-    background: color-mix(in srgb, var(--card) 90%, transparent);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+  nav.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 8px; }
+  nav.chips a {
+    text-decoration: none; font-size: .9rem; padding: 6px 14px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); border: 1px solid transparent;
   }
-  .nav-inner {
-    max-width: 1040px; margin: 0 auto; padding: 0 16px; min-height: 60px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  .brand {
-    display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
-    text-decoration: none; color: var(--text); font-weight: 700;
-  }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  .brand small { color: var(--muted); font-weight: 500; margin-left: 4px; }
-  .nav-links { display: flex; gap: 2px; margin-left: auto; align-items: center; }
-  .nav-links a {
-    text-decoration: none; font-size: .92rem; font-weight: 500; color: var(--muted);
-    padding: 8px 11px; border-radius: 8px; white-space: nowrap;
-  }
-  .nav-links a:hover { color: var(--text); background: var(--primary-soft); }
-  .nav-links a.active { color: var(--primary); background: var(--primary-soft); }
-  .nav-links a:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
-  .menu-btn {
-    display: none; padding: 9px; font: inherit; color: var(--text); background: var(--card);
-    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
-  }
-  .menu-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .menu-btn svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  @media (max-width: 900px) {
-    .menu-btn { display: inline-flex; }
-    .nav-actions { margin-left: auto; }
-    .nav-links {
-      display: none; position: absolute; top: 100%; left: 0; right: 0;
-      flex-direction: column; align-items: stretch; gap: 0; margin: 0;
-      padding: 8px 16px 14px; background: var(--card); border-bottom: 1px solid var(--line);
-    }
-    .nav-links.open { display: flex; }
-    .nav-links a { padding: 12px 10px; font-size: 1rem; }
-  }
+  nav.chips a:hover { border-color: var(--primary); }
 
   section { margin: 36px 0; }
   h2 { font-size: 1.3rem; margin: 0 0 14px; }
@@ -184,35 +112,6 @@
 </head>
 <body>
 
-<header class="navbar" id="inicio">
-  <div class="nav-inner">
-    <a class="brand" href="#inicio" aria-label="Reminder Soporte, ir al inicio">
-      <img src="img/favicon.png" alt="" width="30" height="30">
-      <span>Reminder<small>Soporte</small></span>
-    </a>
-
-    <nav class="nav-links" id="menu" aria-label="Principal">
-      <a href="#primeros-pasos">Primeros pasos</a>
-      <a href="#documentos">Documentos</a>
-      <a href="#escaneo">Escaneo con IA</a>
-      <a href="#alertas">Alertas</a>
-      <a href="#plan">Plan</a>
-      <a href="#privacidad">Privacidad</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button id="tema" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">
-        <svg id="tema-icono" viewBox="0 0 24 24" aria-hidden="true"></svg>
-        <span class="label" id="tema-texto">Modo oscuro</span>
-      </button>
-      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <svg id="menu-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
 <header class="hero">
   <div class="wrap">
     <img class="logo" src="img/icon.png" alt="Logo de Reminder" width="72" height="72">
@@ -223,6 +122,15 @@
       <input id="buscar" type="search" placeholder="Buscar una pregunta (ej. escaneo, notificaciones, plan)…" aria-label="Buscar en las preguntas frecuentes" autocomplete="off">
     </div>
 
+    <nav class="chips" aria-label="Categorías">
+      <a href="#primeros-pasos">Primeros pasos</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#escaneo">Escaneo con IA</a>
+      <a href="#alertas">Alertas</a>
+      <a href="#plan">Plan y escaneos</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
 </header>
 
@@ -473,90 +381,6 @@
   </div>
 </footer>
 
-<script>
-  // Selector de tema: claro / oscuro. Sin elección guardada, sigue al sistema.
-  (function () {
-    var root = document.documentElement;
-    var boton = document.getElementById('tema');
-    var icono = document.getElementById('tema-icono');
-    var texto = document.getElementById('tema-texto');
-    var oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
-    var SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-    var LUNA = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-
-    function actual() {
-      var t = root.getAttribute('data-theme');
-      return t || (oscuroSistema.matches ? 'dark' : 'light');
-    }
-
-    // El botón ofrece el tema contrario al que se está viendo.
-    function pintarBoton() {
-      var oscuro = actual() === 'dark';
-      icono.innerHTML = oscuro ? SOL : LUNA;
-      texto.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
-      boton.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    }
-
-    boton.addEventListener('click', function () {
-      var siguiente = actual() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', siguiente);
-      try { localStorage.setItem('tema', siguiente); } catch (e) {}
-      pintarBoton();
-    });
-
-    if (oscuroSistema.addEventListener) oscuroSistema.addEventListener('change', pintarBoton);
-    pintarBoton();
-  })();
-</script>
-<script>
-  // Navbar: menú móvil y resaltado de la sección visible.
-  (function () {
-    var menu = document.getElementById('menu');
-    var boton = document.getElementById('menu-btn');
-    var icono = document.getElementById('menu-icono');
-    var enlaces = Array.prototype.slice.call(menu.querySelectorAll('a'));
-    var ABRIR = '<path d="M4 7h16M4 12h16M4 17h16"/>';
-    var CERRAR = '<path d="M6 6l12 12M18 6L6 18"/>';
-
-    function abrir(si) {
-      menu.classList.toggle('open', si);
-      boton.setAttribute('aria-expanded', si ? 'true' : 'false');
-      boton.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
-      icono.innerHTML = si ? CERRAR : ABRIR;
-    }
-
-    boton.addEventListener('click', function () { abrir(!menu.classList.contains('open')); });
-    enlaces.forEach(function (a) { a.addEventListener('click', function () { abrir(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) abrir(false); });
-
-    // Resalta el enlace de la sección que está en pantalla.
-    // Activa la última sección cuyo inicio ya pasó bajo el navbar (ignora las ocultas por el buscador).
-    var secciones = enlaces
-      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-      .filter(Boolean);
-    var pendiente = false;
-
-    function marcar() {
-      pendiente = false;
-      var activa = null;
-      var fin = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4;
-      secciones.forEach(function (s) {
-        if (s.offsetParent !== null && s.getBoundingClientRect().top <= 110) activa = s.id;
-      });
-      if (fin) activa = secciones[secciones.length - 1].id; // al final de la página, Contacto
-      enlaces.forEach(function (a) {
-        a.classList.toggle('active', a.getAttribute('href') === '#' + activa);
-      });
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); }
-    }, { passive: true });
-    window.addEventListener('resize', marcar);
-    marcar();
-  })();
-</script>
 <script>
   // Buscador: filtra las preguntas por texto y oculta secciones vacías.
   (function () {
