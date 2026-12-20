@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soporte de Reminder</title>
+<meta name="description" content="Preguntas frecuentes y contacto de soporte de Reminder, la app que te avisa antes de que se venzan tus documentos.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #1b1d2a;
+    --muted: #5b6075;
+    --line: #e3e6f0;
+    --primary: #4f46e5;
+    --primary-deep: #4338ca;
+    --primary-soft: #eef0ff;
+    --warn-bg: #fff7e6;
+    --warn-line: #f2d9a0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1117;
+      --card: #181b25;
+      --text: #eceef7;
+      --muted: #a2a8bf;
+      --line: #2a2e3d;
+      --primary: #818cf8;
+      --primary-deep: #6366f1;
+      --primary-soft: #232647;
+      --warn-bg: #2a2412;
+      --warn-line: #5a4a1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--primary); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+
+  header.hero { padding: 48px 0 28px; text-align: center; }
+  .logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 6px 20px rgba(79,70,229,.25); }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); margin: 16px 0 8px; line-height: 1.2; }
+  .lead { color: var(--muted); margin: 0 auto; max-width: 560px; }
+
+  .search { margin: 28px auto 0; max-width: 520px; }
+  .search input {
+    width: 100%; padding: 14px 16px; font: inherit; color: var(--text);
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .search input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+  nav.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 8px; }
+  nav.chips a {
+    text-decoration: none; font-size: .9rem; padding: 6px 14px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); border: 1px solid transparent;
+  }
+  nav.chips a:hover { border-color: var(--primary); }
+
+  section { margin: 36px 0; }
+  h2 { font-size: 1.3rem; margin: 0 0 14px; }
+
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  summary {
+    cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.3rem; color: var(--primary); flex-shrink: 0; }
+  details[open] summary::after { content: "–"; }
+  summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .answer { padding: 0 16px 16px; color: var(--text); }
+  .answer p { margin: 0 0 10px; }
+  .answer ol, .answer ul { margin: 0 0 10px; padding-left: 22px; }
+  .answer li { margin-bottom: 4px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 10px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+
+  .note {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    border-radius: 10px; padding: 10px 14px; font-size: .93rem; margin: 6px 0 10px;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .g { background: #22a06b; } .y { background: #e5a400; } .r { background: #e5484d; }
+
+  .empty { display: none; text-align: center; color: var(--muted); padding: 20px 0; }
+
+  .contact {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; text-align: center;
+  }
+  .btn {
+    display: inline-block; margin: 10px 0 14px; padding: 12px 22px; border-radius: 12px;
+    background: var(--primary-deep); color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .contact ul { text-align: left; display: inline-block; margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/icon.png" alt="Logo de Reminder" width="72" height="72">
+    <h1>Soporte de Reminder</h1>
+    <p class="lead">Respuestas rápidas sobre cómo usar la app que te avisa antes de que se venzan tus documentos. Si no encuentras lo que buscas, escríbenos.</p>
+
+    <div class="search">
+      <input id="buscar" type="search" placeholder="Buscar una pregunta (ej. escaneo, notificaciones, plan)…" aria-label="Buscar en las preguntas frecuentes" autocomplete="off">
+    </div>
+
+    <nav class="chips" aria-label="Categorías">
+      <a href="#primeros-pasos">Primeros pasos</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#escaneo">Escaneo con IA</a>
+      <a href="#alertas">Alertas</a>
+      <a href="#plan">Plan y escaneos</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="primeros-pasos">
+    <h2>Primeros pasos</h2>
+
+    <details>
+      <summary>¿Qué es Reminder?</summary>
+      <div class="answer">
+        <p>Reminder es una app (iOS, Android y web) que te avisa antes de que se venzan tus documentos importantes: DNI, brevete, SOAT, revisión técnica, pasaporte, visas y más. Guardas el documento con su fecha de vencimiento y la app calcula cuántos días faltan.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Cómo inicio sesión?</summary>
+      <div class="answer">
+        <p>Toca <strong>Continuar con Google</strong> en la pantalla de inicio. En iPhone y iPad también puedes usar <strong>Apple</strong>.</p>
+        <table>
+          <tr><th>Plataforma</th><th>Google</th><th>Apple</th></tr>
+          <tr><td>iOS</td><td>Sí</td><td>Sí</td></tr>
+          <tr><td>Android</td><td>Sí</td><td>No disponible por ahora</td></tr>
+          <tr><td>Web</td><td>Sí</td><td>No disponible por ahora</td></tr>
+        </table>
+        <p>Con la misma cuenta ves tus documentos en cualquiera de las plataformas.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Cómo cierro sesión o activo el modo oscuro?</summary>
+      <div class="answer">
+        <p>Ambas opciones están en la pestaña <strong>Ajustes</strong>: el interruptor <em>Modo Oscuro</em> y el botón <em>Cerrar sesión</em>. Ahí también ves tu plan y cuántos escaneos has usado.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Funciona sin internet?</summary>
+      <div class="answer">
+        <p>Puedes ver y editar tus documentos sin conexión: los cambios se guardan en el teléfono y se sincronizan cuando vuelve la red. El <strong>escaneo con IA sí necesita internet</strong>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="documentos">
+    <h2>Tus documentos</h2>
+
+    <details>
+      <summary>¿Qué tipos de documento puedo guardar?</summary>
+      <div class="answer">
+        <ul>
+          <li>Documento de identidad (DNI)</li>
+          <li>Licencia de conducir (brevete)</li>
+          <li>Seguro (SOAT y pólizas)</li>
+          <li>Registro vehicular (incluye revisión técnica)</li>
+          <li>Pasaporte</li>
+          <li>Visa</li>
+          <li>Otro</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Cómo agrego un documento?</summary>
+      <div class="answer">
+        <ol>
+          <li>Toca el botón para <strong>Agregar</strong>.</li>
+          <li>Elige el <strong>tipo</strong> de documento.</li>
+          <li>Toma una foto para que la app lea los datos, o complétalos a mano.</li>
+          <li>Revisa el <strong>nombre</strong>, el <strong>titular</strong>, el <strong>número</strong> y la <strong>fecha de vencimiento</strong>.</li>
+          <li>Ajusta tus recordatorios si quieres y guarda.</li>
+        </ol>
+        <p>Los campos con asterisco (*) son obligatorios; la app te lo indica si falta alguno.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Cómo edito o elimino un documento?</summary>
+      <div class="answer">
+        <p>Entra a la pestaña <strong>Documentos</strong>, toca el documento para abrir su detalle y desde ahí puedes <strong>editarlo o borrarlo</strong>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Qué significan los colores (semáforo)?</summary>
+      <div class="answer">
+        <p>La app compara la fecha de vencimiento con la fecha de hoy:</p>
+        <table>
+          <tr><th>Estado</th><th>Cuándo</th></tr>
+          <tr><td><span class="dot g"></span>Vigente</td><td>Faltan más de 30 días</td></tr>
+          <tr><td><span class="dot y"></span>Por vencer</td><td>Faltan entre 0 y 30 días</td></tr>
+          <tr><td><span class="dot r"></span>Vencido</td><td>La fecha ya pasó</td></tr>
+        </table>
+        <p>La pantalla de <strong>Inicio</strong> resume cuántos documentos tienes en cada estado.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Qué es la pestaña Riesgos? ¿Es asesoría legal?</summary>
+      <div class="answer">
+        <p>Riesgos explica en palabras simples qué puede pasar si un documento se vence en Perú (multas, trámites y a qué entidad acudir), con enlaces a portales oficiales.</p>
+        <div class="note"><strong>No es asesoría legal.</strong> Es información referencial. Las multas en tránsito dependen de la UIT, que cambia cada año, por lo que algún monto podría no estar actualizado. Confirma siempre en la entidad oficial (MTC, RENIEC, Migraciones, JNE, etc.) antes de tomar decisiones.</div>
+      </div>
+    </details>
+  </section>
+
+  <section id="escaneo">
+    <h2>Escaneo con IA</h2>
+
+    <details>
+      <summary>¿Cómo funciona el escaneo?</summary>
+      <div class="answer">
+        <ol>
+          <li>Tomas la foto de tu documento.</li>
+          <li>La app reduce su tamaño para que viaje rápido.</li>
+          <li>La envía a nuestro servidor, que descuenta <strong>un escaneo</strong> de tu cuota.</li>
+          <li>Un servicio de IA lee la imagen y devuelve solo cuatro datos: <strong>tipo, titular, número y fecha de vencimiento</strong>.</li>
+          <li>La app rellena el formulario. <strong>Tú revisas y guardas.</strong></li>
+        </ol>
+        <p>La app nunca guarda sola: siempre confirmas los datos antes.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>La IA leyó mal un dato o no pudo leer mi documento</summary>
+      <div class="answer">
+        <p>La IA es una ayuda y puede equivocarse. Corrige cualquier campo a mano antes de guardar. Si no logra leer nada, completa el formulario manualmente: el documento funciona igual.</p>
+        <p>Para mejores resultados:</p>
+        <ul>
+          <li>Usa buena luz y evita reflejos sobre el plástico.</li>
+          <li>Enfoca bien y encuadra todo el documento.</li>
+          <li>Apoya el documento sobre una superficie lisa y oscura.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Me dice que la imagen es muy grande o que falló el escaneo</summary>
+      <div class="answer">
+        <p>El servidor acepta imágenes de hasta 4&nbsp;MB (la app ya las reduce automáticamente). Verifica que tengas conexión a internet y vuelve a intentarlo. Si ya usaste todos tus escaneos, lo verás indicado y podrás ingresar el documento a mano.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="alertas">
+    <h2>Alertas y recordatorios</h2>
+
+    <details>
+      <summary>¿Cómo configuro los recordatorios de un documento?</summary>
+      <div class="answer">
+        <p>Al crear o editar un documento verás <strong>Recordatorios de Vencimiento</strong>. Puedes quitar los sugeridos o agregar otros, hasta un <strong>máximo de 5</strong> por documento.</p>
+        <table>
+          <tr><th>Tipo</th><th>Alertas sugeridas (días antes)</th></tr>
+          <tr><td>Documento de identidad</td><td>60, 30 y 7</td></tr>
+          <tr><td>Licencia de conducir</td><td>60, 30 y 7</td></tr>
+          <tr><td>Seguro (SOAT, pólizas)</td><td>30, 7 y 1</td></tr>
+          <tr><td>Registro vehicular</td><td>30 y 7</td></tr>
+          <tr><td>Pasaporte y visa</td><td>180, 90 y 30</td></tr>
+          <tr><td>Otro</td><td>30 y 7</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Por qué no me llegan notificaciones en el teléfono?</summary>
+      <div class="answer">
+        <div class="note"><strong>Estado actual:</strong> tus recordatorios ya se guardan en cada documento, pero el envío automático de notificaciones al teléfono <strong>todavía está en desarrollo</strong>. El interruptor de Notificaciones en Ajustes aún no activa avisos.</div>
+        <p>Mientras tanto, la pantalla de <strong>Inicio</strong> y la lista de <strong>Documentos</strong> muestran el semáforo actualizado cada vez que abres la app.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="plan">
+    <h2>Plan y escaneos</h2>
+
+    <details>
+      <summary>¿Cuántos escaneos tengo?</summary>
+      <div class="answer">
+        <p>El plan <strong>Gratis</strong> incluye <strong>500 escaneos cada 30 días</strong>. En <strong>Ajustes</strong> ves cuántos has usado y la fecha en que se reinician.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Qué pasa si agoto mis escaneos?</summary>
+      <div class="answer">
+        <p>No podrás escanear más hasta que se reinicie tu periodo de 30 días (el contador vuelve a 0). Mientras tanto, puedes seguir agregando documentos <strong>a mano</strong> sin ningún límite.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Hay planes de pago (Pro o Premium)?</summary>
+      <div class="answer">
+        <p>Todavía no. Por ahora todos los usuarios están en el plan Gratis; los planes de pago aún no están disponibles.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="privacidad">
+    <h2>Privacidad y datos</h2>
+
+    <details>
+      <summary>¿Dónde se guarda la foto de mi documento?</summary>
+      <div class="answer">
+        <p>La foto <strong>se queda en tu teléfono</strong>; no se almacena en la nube de la app. Solo se envía <strong>una vez</strong> a nuestro servidor y al servicio de IA para leer los datos.</p>
+        <p>Por eso, si cambias de dispositivo, tus documentos (textos y fechas) aparecen al iniciar sesión, pero <strong>las fotos no se transfieren</strong>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Qué datos guarda Reminder y quién puede verlos?</summary>
+      <div class="answer">
+        <p>Guardamos tu perfil básico (nombre, correo y foto de tu cuenta de Google o Apple), tu plan y el uso de escaneos, y los datos que escribes de cada documento: tipo, nombre, titular, número y fecha de vencimiento.</p>
+        <p>Las reglas de seguridad de la base de datos permiten que <strong>solo tú</strong> leas y modifiques tu información.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>¿Cómo elimino mi cuenta o mis datos?</summary>
+      <div class="answer">
+        <p>Puedes borrar documentos uno a uno desde su detalle. Para eliminar tu cuenta y todos tus datos, escríbenos a <a href="mailto:soporte@reminder.app?subject=Eliminar%20mi%20cuenta">soporte@reminder.app</a> desde el correo con el que iniciaste sesión.</p>
+      </div>
+    </details>
+  </section>
+
+  <p class="empty" id="sinResultados">No encontramos preguntas con esa búsqueda. Prueba otra palabra o <a href="#contacto">escríbenos</a>.</p>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact">
+      <p><strong>¿No encontraste tu respuesta?</strong><br>Escríbenos y te ayudamos.</p>
+      <!-- NOTA: correo ficticio por ahora. Cambiar en 3 lugares de este archivo cuando exista el real. -->
+      <a class="btn" href="mailto:soporte@reminder.app?subject=Soporte%20Reminder">soporte@reminder.app</a>
+      <p style="margin:0;color:var(--muted);font-size:.95rem">Para ayudarte más rápido, incluye en tu mensaje:</p>
+      <ul>
+        <li>Tu plataforma (iOS, Android o web) y la versión de la app, que aparece en Ajustes.</li>
+        <li>Qué estabas haciendo y qué ocurrió.</li>
+        <li>Una captura de pantalla, <strong>sin mostrar números de documento ni datos personales</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Reminder · Soporte · <a href="mailto:soporte@reminder.app">soporte@reminder.app</a></p>
+    <p>La información legal de la app es referencial y no constituye asesoría legal.</p>
+  </div>
+</footer>
+
+<script>
+  // Buscador: filtra las preguntas por texto y oculta secciones vacías.
+  (function () {
+    var input = document.getElementById('buscar');
+    var items = Array.prototype.slice.call(document.querySelectorAll('details'));
+    var secciones = Array.prototype.slice.call(document.querySelectorAll('main section[id]'))
+      .filter(function (s) { return s.id !== 'contacto'; });
+    var vacio = document.getElementById('sinResultados');
+
+    function normalizar(t) {
+      return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+
+    input.addEventListener('input', function () {
+      var q = normalizar(input.value.trim());
+      var visibles = 0;
+      items.forEach(function (d) {
+        var ok = !q || normalizar(d.textContent).indexOf(q) !== -1;
+        d.style.display = ok ? '' : 'none';
+        if (q && ok) d.open = true;
+        if (!q) d.open = false;
+        if (ok) visibles++;
+      });
+      secciones.forEach(function (s) {
+        var hay = Array.prototype.some.call(s.querySelectorAll('details'), function (d) {
+          return d.style.display !== 'none';
+        });
+        s.style.display = hay ? '' : 'none';
+      });
+      vacio.style.display = visibles === 0 ? 'block' : 'none';
+    });
+  })();
+</script>
+</body>
+</html>
