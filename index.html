@@ -6,6 +6,13 @@
 <title>Soporte de Reminder</title>
 <meta name="description" content="Preguntas frecuentes y contacto de soporte de Reminder, la app que te avisa antes de que se venzan tus documentos.">
 <link rel="icon" href="img/favicon.png">
+<script>
+  // Aplica el tema guardado antes de pintar para evitar un parpadeo.
+  try {
+    var t = localStorage.getItem('tema');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
 <style>
   :root {
     --bg: #f7f8fc;
@@ -19,8 +26,11 @@
     --warn-bg: #fff7e6;
     --warn-line: #f2d9a0;
   }
+  :root { color-scheme: light; }
+  /* Oscuro: por preferencia del sistema (si no se eligió tema) o por elección manual. */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
+      color-scheme: dark;
       --bg: #0f1117;
       --card: #181b25;
       --text: #eceef7;
@@ -33,6 +43,32 @@
       --warn-line: #5a4a1c;
     }
   }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1117;
+    --card: #181b25;
+    --text: #eceef7;
+    --muted: #a2a8bf;
+    --line: #2a2e3d;
+    --primary: #818cf8;
+    --primary-deep: #6366f1;
+    --primary-soft: #232647;
+    --warn-bg: #2a2412;
+    --warn-line: #5a4a1c;
+  }
+
+  .theme-toggle {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; font: inherit; font-size: .88rem; font-weight: 600;
+    color: var(--text); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .theme-toggle:hover { border-color: var(--primary); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 420px) { .theme-toggle .label { display: none; } .theme-toggle { padding: 9px; } }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -111,6 +147,11 @@
 </style>
 </head>
 <body>
+
+<button id="tema" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">
+  <svg id="tema-icono" viewBox="0 0 24 24" aria-hidden="true"></svg>
+  <span class="label" id="tema-texto">Modo oscuro</span>
+</button>
 
 <header class="hero">
   <div class="wrap">
@@ -381,6 +422,41 @@
   </div>
 </footer>
 
+<script>
+  // Selector de tema: claro / oscuro. Sin elección guardada, sigue al sistema.
+  (function () {
+    var root = document.documentElement;
+    var boton = document.getElementById('tema');
+    var icono = document.getElementById('tema-icono');
+    var texto = document.getElementById('tema-texto');
+    var oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
+    var SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    var LUNA = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+
+    function actual() {
+      var t = root.getAttribute('data-theme');
+      return t || (oscuroSistema.matches ? 'dark' : 'light');
+    }
+
+    // El botón ofrece el tema contrario al que se está viendo.
+    function pintarBoton() {
+      var oscuro = actual() === 'dark';
+      icono.innerHTML = oscuro ? SOL : LUNA;
+      texto.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+      boton.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
+
+    boton.addEventListener('click', function () {
+      var siguiente = actual() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', siguiente);
+      try { localStorage.setItem('tema', siguiente); } catch (e) {}
+      pintarBoton();
+    });
+
+    if (oscuroSistema.addEventListener) oscuroSistema.addEventListener('change', pintarBoton);
+    pintarBoton();
+  })();
+</script>
 <script>
   // Buscador: filtra las preguntas por texto y oculta secciones vacías.
   (function () {
